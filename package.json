@@ -10,8 +10,12 @@
     "training": "node training/main.ts"
   },
   "devDependencies": {
+    "@types/d3-force": "^3.0.10",
     "@types/node": "^25.2.3",
     "typescript": "~5.9.3",
     "vite": "^7.3.1"
+  },
+  "dependencies": {
+    "d3-force": "^3.0.1"
   }
 }

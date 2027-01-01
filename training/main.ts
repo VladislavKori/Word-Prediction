@@ -92,23 +92,22 @@ const testOutput = (transitionMatrix: TransitionRow[]) => {
     console.log(`✅ Tests ended! - ${duration}ms`)
 }
 
-const toDenseMatrix = (
-    sparse: Map<number, number>[],
-    size: number
-): number[][] => {
-    const dense: number[][] = [];
+const toSparseRows = (
+    sparse: Map<number, number>[]
+) => {
+    const rowOffsets: number[] = [0];
+    const targets: number[] = [];
+    const probabilities: number[] = [];
 
-    for (let i = 0; i < size; i++) {
-        const row = new Array<number>(size).fill(0);
-
-        for (const [col, value] of sparse[i]) {
-            row[col] = value;
+    for (const row of sparse) {
+        for (const [target, probability] of row) {
+            targets.push(target);
+            probabilities.push(probability);
         }
-
-        dense.push(row);
+        rowOffsets.push(targets.length);
     }
 
-    return dense;
+    return { rowOffsets, targets, probabilities };
 };
 
 
@@ -124,17 +123,16 @@ const main = () => {
     const result = training(data);
     testOutput(result.transitionMatrix);
 
-    const denseMatrix = toDenseMatrix(
-        result.transitionMatrix,
-        result.wordMatrix.length
-    );
+    const sparse = toSparseRows(result.transitionMatrix);
 
     const filename = path.parse(filePath).name;
     fs.writeFileSync(
         `src/models/model_${filename}.json`,
         JSON.stringify({
-            wordMatrix: result.wordMatrix,
-            transitionMatrix: denseMatrix,
+            words: result.wordMatrix,
+            rowOffsets: sparse.rowOffsets,
+            targets: sparse.targets,
+            probabilities: sparse.probabilities,
         })
     );
 

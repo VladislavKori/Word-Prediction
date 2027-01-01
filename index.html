@@ -28,6 +28,35 @@
         <span id="prediction" aria-hidden="true"></span>
       </div>
     </div>
+    <section class="graph" aria-labelledby="graph-title">
+      <div class="graph-head">
+        <div>
+          <h2 class="graph-title" id="graph-title">Граф переходов</h2>
+          <p class="graph-hint">Наведите на узел, чтобы увидеть переходы. Масштаб — Ctrl + колесо или кнопки, перемещение — перетаскиванием.</p>
+        </div>
+        <label class="graph-model">
+          <span>Модель</span>
+          <select id="model-select" aria-label="Модель для предсказания и графа"></select>
+        </label>
+      </div>
+      <div class="graph-toolbar">
+        <div class="graph-search">
+          <input id="graph-search" list="graph-words" type="text" placeholder="Найти слово" autocomplete="off" aria-label="Найти слово в графе">
+          <datalist id="graph-words"></datalist>
+        </div>
+        <div class="graph-actions">
+          <button type="button" class="graph-button graph-button--icon" id="graph-zoom-out" aria-label="Уменьшить масштаб">−</button>
+          <button type="button" class="graph-button graph-button--icon" id="graph-zoom-in" aria-label="Увеличить масштаб">+</button>
+          <button type="button" class="graph-button" id="graph-center">К выбранному</button>
+          <button type="button" class="graph-button" id="graph-fit">Весь граф</button>
+        </div>
+      </div>
+      <div class="graph-stage" id="graph-stage">
+        <canvas id="graph-canvas" tabindex="0" aria-label="Интерактивный граф переходов между словами"></canvas>
+        <div class="graph-tooltip" id="graph-tooltip" hidden></div>
+        <div class="graph-status" id="graph-status" role="status" aria-live="polite" hidden></div>
+      </div>
+    </section>
     <div class="info">
       <h2>О цепях Маркова</h2>
       <p>Цепи Маркова - это мат. модель, описывающая последовательность случайных событий, где вероятность перехода в
